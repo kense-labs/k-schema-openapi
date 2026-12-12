@@ -1,0 +1,8 @@
+{
+  "scope": "读取 OpenAPI 3.0 与 3.1 JSON 的版本、标题和路径数量，不解引用或生成客户端。",
+  "domain": "四个版本和缺字段、错误类型、合法对象的组合。",
+  "mutant": [
+    "    if !ok || version.len < 5 || version.len > 32 || !(version[..4] == \"3.0.\" || version[..4] == \"3.1.\") { return false; }",
+    "    if !ok || version.len < 5 || version.len > 32 || !(version[..4] == \"3.0.\" || version[..4] == \"3.2.\") { return false; }"
+  ]
+}
