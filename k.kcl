@@ -1,0 +1,10 @@
+package {
+    name = "schema_openapi"
+    version = "0.1.0"
+    license = "MIT"
+}
+dependencies {}
+dev_dependencies {}
+build { entry = "schema_openapi.k" output = "build" }
+test { directory = "tests" }
+verification { directory = "verification" }
