@@ -4,7 +4,7 @@ import std;
 import json;
 
 struct Spec { version: u8[..32] = "", title: u8[..255] = "", paths: i64 = 0 }
-fn read_spec(s: const u8[:], out: Spec&) -> bool {
+inline fn read_spec(s: const u8[:], out: Spec&) -> bool {
     var d: json::Node[>..] = []; var b: u8[>..] = []; let root, error = json::parse(s, d, b);
     let version, ok = json::as_string(json::member(root, "openapi"));
     if !ok || version.len < 5 || version.len > 32 || !(version[..4] == "3.0." || version[..4] == "3.1.") { return false; }
