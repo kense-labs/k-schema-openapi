@@ -1,15 +1,15 @@
-# 接口描述读取接口草案
+# API Reference (`schema_openapi`)
 
-建议导入名为 `schema_openapi`。以下为讨论用伪签名，未承诺 K ABI。
+Namespace: `schema_openapi`
 
-```text
-read_spec(input, options) -> Result
-openapi_diagnostic(error) -> Diagnostic
-```
+## Types
 
-| 契约 | 含义 |
-| --- | --- |
-| 输入 | 契约定义及目标配置，首个夹具使用「为接口描述读取构造最小有效契约定义及目标配置，调用 read_spec。对照组覆盖嵌套引用和可选字段」 |
-| 成功 | 返回类型模型或生成文件，可按[验收用例](ACCEPTANCE.md)复核 |
-| 失败 | 保留错误分类和出错上下文。未解析引用需报告来源 |
-| 生命周期 | 调用方持有输入。跨调用保存的数据须显式复制或转移所有权 |
+- `struct Spec { version: u8[..32] = "", title: u8[..255] = "", paths: i64 = 0 }`
+
+## Functions
+
+- `read_spec(s: const u8[:], out: Spec&) -> bool` — Parses an OpenAPI 3.0 / 3.1 JSON document and extracts `openapi` version, `info.title`, and `paths` count.
+- `info_version(s: const u8[:], out: u8[..64]&) -> bool` — Extracts `info.version` into `out`.
+- `has_path(s: const u8[:], path: const u8[:]) -> bool` — Returns `true` if `paths[path]` is a JSON object.
+- `has_operation(s: const u8[:], path: const u8[:], method: const u8[:]) -> bool` — Returns `true` if `paths[path][method]` is a JSON object.
+- `schema_count(s: const u8[:]) -> i64` — Returns the number of entries in `components.schemas` (`0` if absent, `-1` on invalid JSON).
